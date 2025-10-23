@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surat Cinta Untuk Alena</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+  
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #a21e5f;
+    user-select: none;
+    position: relative;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+  }
+
+  #message {
+    max-width: 600px;
+    font-size: 1.5em;
+    line-height: 1.5;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(162, 30, 95, 0.4);
+    min-height: 120px;
+    margin-bottom: 20px;
+    white-space: pre-wrap;
+  }
+
+  button {
+    background: #a21e5f;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1.2em;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 12px rgba(162, 30, 95, 0.5);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin: 5px;
+  }
+
+  button:hover {
+    background: #e82f7b;
+    transform: scale(1.05);
+  }
+
+  input[type="number"] {
+    font-size: 1.3em;
+    padding: 8px 12px;
+    border-radius: 12px;
+    border: 2px solid #a21e5f;
+    width: 100px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp 4s linear infinite;
+    color: #e82f7b;
+    user-select: none;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-600px) scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  audio {
+    display: none;
+  }
+
+  #button-container {
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Surat Cinta Untuk Alena 💖</h1>
+
+<div id="message">Hai Alena, aku punya sesuatu yang ingin aku sampaikan...</div>
+
+<div id="button-container">
+  <button id="start-btn">Lanjut</button>
+</div>
+
+<div id="input-age" style="display:none;">
+  <input type="number" id="age" placeholder="Masukkan umurmu" min="1" max="120" />
+  <br />
+  <button id="submit-age">Kirim Umur</button>
+</div>
+
+<audio id="bg-music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/26/audio_2f16b81999.mp3?filename=romantic-piano-6056.mp3" type="audio/mp3" />
+  Browser kamu tidak mendukung audio.
+</audio>
+
+<script>
+const messages = [
+  "Hai Alena... Kamu tahu nggak? Aku nggak bisa berhenti mikirin kamu.",
+  "Setiap kali aku lihat kamu, dunia ini terasa lebih indah.",
+  "Kamu itu bukan cuma cantik, tapi juga bikin hatiku berdebar kencang.",
+  "Kalau kamu senyum, rasanya semua masalah jadi ringan.",
+  "Aku ingin selalu jadi alasan di balik senyum manismu.",
+  "Gak peduli seberapa jauh kita, kamu selalu dekat di hatiku.",
+  "Jadi... mau terus jadi bintang paling terang di hidupku, ya?",
+  "Makasih sudah jadi kamu yang luar biasa, Alena 💕"
+];
+
+let i = 0;
+const messageDiv = document.getElementById("message");
+const buttonContainer = document.getElementById("button-container");
+const bgMusic = document.getElementById("bg-music");
+const inputAgeDiv = document.getElementById("input-age");
+const ageInput = document.getElementById("age");
+const submitAgeButton = document.getElementById("submit-age");
+
+function clearButtons() {
+  buttonContainer.innerHTML = "";
+}
+
+function createButton(text, id, onClick) {
+  const btn = document.createElement("button");
+  btn.id = id;
+  btn.textContent = text;
+  btn.addEventListener("click", onClick);
+  buttonContainer.appendChild(btn);
+  return btn;
+}
+
+// Mulai dari pembuka
+createButton("Lanjut", "start-btn", () => {
+  bgMusic.play();
+  messageDiv.textContent = "Kamu mau tauu isi suratnya?";
+  clearButtons();
+  createButton("maaauwww", "maaauwww-btn", onMaaauwww);
+  createButton("Penasaran banget", "penasaran-btn", onPenasaran);
+});
+
+// Handler untuk tombol "maaauwww"
+function onMaaauwww() {
+  messageDiv.textContent = "wihhhh semangatt bangett kayaknyaa dehh 🤭";
+  clearButtons();
+  createButton("excitedd bangett akuu", "excited-btn", onExcited);
+  createButton("gasss lanjuttt", "gass-btn", onGassLanjut);
+}
+
+// Handler untuk tombol "Penasaran banget"
+function onPenasaran() {
+  messageDiv.textContent = "wahhh kepoooannn 🤭";
+  clearButtons();
+  createButton("aku kepoooo nihhh", "kepooo-btn", onAkuKepoo);
+  createButton("wahhhh ketahuann dehh 🤭", "ketahuan-btn", onKetahuan);
+}
+
+// Handler tombol lanjutan dari "maaauwww" pilih "excitedd bangett akuu"
+function onExcited() {
+  mulaiGombalan();
+}
+
+// Handler tombol lanjutan dari "maaauwww" pilih "gasss lanjuttt"
+function onGassLanjut() {
+  mulaiGombalan();
+}
+
+// Handler tombol lanjutan dari "penasaran banget" pilih "aku kepoooo nihhh"
+function onAkuKepoo() {
+  mulaiGombalan();
+}
+
+// Handler tombol lanjutan dari "penasaran banget" pilih "wahhhh ketahuann dehh 🤭"
+function onKetahuan() {
+  mulaiGombalan();
+}
+
+function mulaiGombalan() {
+  i = 0;
+  clearButtons();
+  showNextMessage();
+}
+
+function typeWriter(text, idx=0, callback=null) {
+  if (idx < text.length) {
+    messageDiv.innerHTML = text.substring(0, idx + 1).replace(/\n/g, "<br>");
+    setTimeout(() => typeWriter(text, idx + 1, callback), 40);
+  } else if (callback) {
+    callback();
+  }
+}
+
+function showNextMessage() {
+  if (i < messages.length) {
+    typeWriter(messages[i], 0, () => {
+      clearButtons();
+      createButton(i === messages.length -1 ? "Isi Umurmu" : "Lanjut ➡️", "next-btn", () => {
+        i++;
+        showNextMessage();
+      });
+    });
+  } else {
+    // selesai gombalan
+    clearButtons();
+    messageDiv.textContent = "Sekarang, kasih tahu aku umurmu ya...";
+    inputAgeDiv.style.display = "block";
+    ageInput.value = "";
+    ageInput.focus();
+  }
+}
+
+submitAgeButton.addEventListener("click", () => {
+  const umur = parseInt(ageInput.value);
+  if (isNaN(umur) || umur <= 0) {
+    alert("Masukkan umur yang valid ya!");
+    ageInput.focus();
+    return;
+  }
+
+  if (umur <= 16) {
+    if (!submitAgeButton.dataset.firstTry) {
+      messageDiv.innerHTML = "Heiiii kamuu tuhh masihhh bocill engga bolehh ini dulu";
+      submitAgeButton.dataset.firstTry = "1";
+    } else {
+      messageDiv.innerHTML = "Di bilanginnn ngeyelll huuuuuu";
+    }
+    ageInput.value = "";
+    ageInput.focus();
+  } else {
+    messageDiv.innerHTML = `Wihhhhh udah besar yaahh, enggaa kerasaa udahh 1 tahunn lebihh 💕`;
+    inputAgeDiv.style.display = "none";
+  }
+});
+
+// Animasi hati melayang
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.bottom = "0px";
+  heart.textContent = "❤️";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
